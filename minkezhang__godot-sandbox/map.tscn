@@ -1,0 +1,96 @@
+[gd_scene load_steps=12 format=3 uid="uid://jki2kplesbsi"]
+
+[ext_resource type="Texture2D" uid="uid://0sc0it1m7spt" path="res://assets/tilesets/map/render/tileset.png" id="2_am43y"]
+[ext_resource type="Texture2D" uid="uid://dcp1gubemlbed" path="res://assets/tilesets/map/base/tileset.png" id="2_d4tyw"]
+[ext_resource type="Script" path="res://map.gd" id="2_tbj4a"]
+[ext_resource type="Texture2D" uid="uid://dqkvnqm3a06w7" path="res://assets/tilesets/map/highlight/tileset.png" id="4_0hevr"]
+[ext_resource type="Script" path="res://highlight.gd" id="5_h8ybx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mpaxq"]
+texture = ExtResource("2_d4tyw")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+1:0/0 = 0
+1:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_0/angular_velocity = 0.0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+1:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+1:0/0/physics_layer_1/angular_velocity = 0.0
+1:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+2:0/0 = 0
+2:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_0/angular_velocity = 0.0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+2:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+2:0/0/physics_layer_1/angular_velocity = 0.0
+3:0/0 = 0
+3:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_0/angular_velocity = 0.0
+3:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+3:0/0/physics_layer_1/angular_velocity = 0.0
+3:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+
+[sub_resource type="TileSet" id="TileSet_1pyjg"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_mpaxq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t0qkb"]
+texture = ExtResource("2_am43y")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -8)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -8)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -8)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -8)
+
+[sub_resource type="TileSet" id="TileSet_te813"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_t0qkb")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xqypp"]
+texture = ExtResource("4_0hevr")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_txosa"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_xqypp")
+
+[node name="Map" type="Node2D"]
+script = ExtResource("2_tbj4a")
+
+[node name="Base" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_1pyjg")
+format = 2
+
+[node name="Render" type="TileMap" parent="."]
+editor_description = "Dynamically generated TileMap representation of the world.
+
+Read-only."
+y_sort_enabled = true
+tile_set = SubResource("TileSet_te813")
+format = 2
+
+[node name="Highlight" type="TileMap" parent="."]
+y_sort_enabled = true
+tile_set = SubResource("TileSet_txosa")
+format = 2
+script = ExtResource("5_h8ybx")
